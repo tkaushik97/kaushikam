@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<article>
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="meta"><a href="/{{ topic }}/">{{ topic | topicName(topics) }}</a> · <time datetime="{{ page.date | isoDate }}">{{ page.date | hindiDate }}</time></p>
+  </header>
+  {% if sample %}<p class="sample">यह नमूना लेख है, केवल डिज़ाइन दिखाने के लिए। प्रकाशित करने से पहले इसे जाँचें या हटा दें।</p>{% endif %}
+  {{ content | safe }}
+</article>

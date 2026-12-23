@@ -1,0 +1,14 @@
+{
+  "name": "kaushikam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve --port=8090",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource/mukta": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1"
+  }
+}

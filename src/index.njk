@@ -1,0 +1,6 @@
+---
+layout: base.njk
+---
+{% from "list.njk" import postList %}
+<h1 class="intro">{{ site.description }}</h1>
+{{ postList(collections.posts, topics) }}

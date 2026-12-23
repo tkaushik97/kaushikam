@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="hi_IN">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">सीधे लेख पर जाएँ</a>
+<header class="top">
+  <a class="brand" href="/">{{ site.name }}</a>
+  <nav aria-label="मुख्य">
+    {% for t in topics %}<a href="/{{ t.slug }}/"{% if page.url == "/" + t.slug + "/" %} aria-current="page"{% endif %}>{{ t.name }}</a>
+    {% endfor %}<a href="/parichay/"{% if page.url == "/parichay/" %} aria-current="page"{% endif %}>परिचय</a>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer><a href="/">{{ site.name }}</a> · {{ site.description }}</footer>
+</body>
+</html>

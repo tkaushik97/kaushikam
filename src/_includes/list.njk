@@ -1,0 +1,13 @@
+{% macro postList(posts, topics) %}
+<ul class="posts">
+{% for p in posts %}
+  <li>
+    <h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2>
+    <p>{{ p.data.description }}</p>
+    <p class="meta">{{ p.data.topic | topicName(topics) }} · <time datetime="{{ p.date | isoDate }}">{{ p.date | hindiDate }}</time></p>
+  </li>
+{% else %}
+  <li><p>इस विषय पर अभी कोई लेख नहीं है।</p></li>
+{% endfor %}
+</ul>
+{% endmacro %}

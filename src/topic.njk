@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination:
+  data: topics
+  size: 1
+  alias: t
+permalink: "/{{ t.slug }}/"
+eleventyComputed:
+  title: "{{ t.name }}"
+---
+{% from "list.njk" import postList %}
+<h1 class="intro">{{ t.name }}</h1>
+{{ postList(collections.posts | inTopic(t.slug), topics) }}
