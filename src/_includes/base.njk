@@ -19,7 +19,8 @@
   <a class="brand" href="/">{{ site.name }}</a>
   <nav aria-label="मुख्य">
     {% for t in topics %}<a href="/{{ t.slug }}/"{% if page.url == "/" + t.slug + "/" %} aria-current="page"{% endif %}>{{ t.name }}</a>
-    {% endfor %}<a href="/parichay/"{% if page.url == "/parichay/" %} aria-current="page"{% endif %}>परिचय</a>
+    {% endfor %}<a href="/kosh/"{% if page.url == "/kosh/" %} aria-current="page"{% endif %}>ब्रज कोश</a>
+    <a href="/parichay/"{% if page.url == "/parichay/" %} aria-current="page"{% endif %}>परिचय</a>
   </nav>
 </header>
 <main id="main">

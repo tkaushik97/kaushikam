@@ -1,0 +1,54 @@
+---
+layout: base.njk
+pagination:
+  data: koshAnya
+  size: 1
+  alias: a
+permalink: /kosh/van/
+title: ब्रज की वन-सूचियाँ
+description: बारह वन, उपवन और दूसरी सूचियाँ, हर ग्रन्थ की अलग।
+---
+<style>
+.kp .path{margin:1.5rem 0 0}
+.kp h1{margin-top:.5rem}
+.kp h2{border-top:1px solid var(--line);padding-top:1.75rem;margin-top:3rem}
+.kp h3{font:600 1.2rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:1.5rem 0 .25rem}
+.kp ul,.kp ol{padding-left:1.5rem;margin:0 0 1.25rem}
+.kp .naam{columns:11rem;column-gap:1.5rem}
+.kp .naam li{break-inside:avoid}
+.kp dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;margin:0}
+.kp dt{font-weight:600}
+.kp dd{margin:0}
+</style>
+<div class="kp">
+  <p class="meta path"><a href="/kosh/">ब्रज स्थल कोश</a></p>
+  <h1>{{ title }}</h1>
+  <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
+  <p>"ब्रज के बारह वन" की कोई एक सूची नहीं है। ग्रन्थों में नाम, क्रम और संख्या बदलते हैं। इसलिए यहाँ हर ग्रन्थ की सूची उसी के रूप में अलग रखी गई है।</p>
+  <p class="meta">नाम की कड़ी कोश के उस स्थल पर जाती है जिससे वह जोड़ा गया है। इसका अर्थ यह नहीं कि अलग वर्तनी वाले दो नाम निश्चित रूप से एक ही वन हैं।</p>
+  <ul>{% for v in a.van %}<li><a href="#{{ v.key }}">{{ v.naam }}</a></li>{% endfor %}</ul>
+
+  {% for v in a.van %}
+  <section>
+  <h2 id="{{ v.key }}">{{ v.naam }}</h2>
+  <p class="meta">{{ v.kaal }}</p>
+  {% if v.baat %}<p>{{ v.baat }}</p>{% endif %}
+  {% for s in v.suchi %}
+  <h3>{{ s.sheershak }}</h3>
+  <{{ "ol" if s.kram else "ul" }} class="naam">{% for n in s.naam %}<li>{% if n.url %}<a href="{{ n.url }}">{{ n.naam }}</a>{% else %}{{ n.naam }}{% endif %}</li>{% endfor %}</{{ "ol" if s.kram else "ul" }}>
+  {% endfor %}
+  {% if v.dhyan %}<p>{{ v.dhyan }}</p>{% endif %}
+  </section>
+  {% endfor %}
+
+  <h2>मिलाने पर क्या दिखता है</h2>
+  <ul>
+    <li>तीसरा वन वराहपुराण में "कुन्दवन" है और नारदपुराण में "कुमुद"। दोनों एक हैं, यह अनुमान है।</li>
+    <li>पद्मपुराण में "श्री" नाम है, जबकि वराहपुराण और नारदपुराण में "बिल्व"।</li>
+    <li>"बकुल", "बहुवन", "बहुला" और "बहुल" एक ही वन के रूप हो सकते हैं।</li>
+    <li>उपवन, प्रतिवन और अधिवन के वर्ग यहाँ केवल व्रजभक्तिविलास में मिले। भविष्यपुराण के देखे गए पाठ में ऐसी प्रतिवन-सूची नहीं मिली, यद्यपि कुछ आधुनिक लेख उसी को स्रोत बताते हैं।</li>
+  </ul>
+
+  <h2>कुल कितने वन</h2>
+  <dl>{% for x in a.sankhya %}<dt>{{ x[0] }}</dt><dd>{{ x[1] }}</dd>{% endfor %}</dl>
+</div>

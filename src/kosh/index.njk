@@ -1,0 +1,76 @@
+---
+layout: base.njk
+pagination:
+  data: koshSuchi
+  size: 1
+  alias: k
+permalink: /kosh/
+title: श्री ब्रज क्षेत्र दिव्य स्थल कोश
+description: ब्रज के वन, कुण्ड, घाट, ग्राम और लीला-स्थल, मूल ग्रन्थों के उद्धरण और सन्दर्भ के साथ।
+---
+<style>
+.kosh h2{margin-top:3rem}
+.kosh form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:2rem 0 .5rem}
+.kosh label{flex:1 1 100%;font-weight:600}
+.kosh input,.kosh button{font:inherit;padding:.4rem .8rem;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.kosh input{flex:1 1 12rem;min-width:0}
+.kosh button{background:var(--accent);border-color:var(--accent);color:var(--bg);cursor:pointer}
+.kosh input:focus-visible,.kosh button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kosh .mukhya{list-style:none;margin:1rem 0 0;padding:0}
+.kosh .mukhya li{padding-block:1rem;border-top:1px solid var(--line)}
+.kosh .mukhya h3{font:400 1.45rem/1.5 Tiro,"Nirmala UI",serif;margin:0}
+.kosh .mukhya p{margin:0}
+.kosh .varg{padding:0;list-style:none}
+.kosh .varg li{display:flex;justify-content:space-between;gap:1rem;padding-block:.45rem;border-top:1px solid var(--line)}
+.kosh .aur{font:600 1.25rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:1rem 0 .25rem}
+.kosh .naam{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:0;list-style:none}
+.kosh dl{margin:0}
+.kosh dt{font-weight:600}
+.kosh dd{margin:0 0 .9rem}
+</style>
+<div class="kosh">
+  <h1>{{ title }}</h1>
+  <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
+  <p>ब्रज के वन, कुण्ड, घाट, ग्राम और लीला-स्थल किस ग्रन्थ में, किन शब्दों में मिलते हैं, यह कोश वही दिखाता है। हर उद्धरण के साथ उसका सन्दर्भ है।</p>
+  <p>अभी इसमें {{ k.rows.length }} स्थल और {{ k.total }} उल्लेख दर्ज हैं।</p>
+
+  <form action="/kosh/sthal/" method="get" role="search">
+    <label for="q">स्थल का नाम खोजें</label>
+    <input id="q" name="q" type="search" autocomplete="off">
+    <button>खोजें</button>
+  </form>
+  <p class="meta">हिन्दी या अंग्रेज़ी अक्षरों में लिख सकते हैं, जैसे गोवर्धन या Govardhan। <a href="/kosh/sthal/">सभी स्थल देखें</a></p>
+
+  <h2>प्रमुख स्थल</h2>
+  <ul class="mukhya">{% for p in k.main %}
+    <li><h3><a href="/kosh/{{ p.slug }}/">{{ p.naam }}</a></h3>
+      <p>{{ p.saar }}</p>
+      <p class="meta">{{ p.prakar }} · {{ p.label }}</p></li>{% endfor %}
+  </ul>
+
+  <h3 class="aur">और स्थल</h3>
+  <ul class="naam">{% for p in k.more %}<li><a href="/kosh/{{ p.slug }}/">{{ p.naam }}</a></li>{% endfor %}</ul>
+
+  <h2>प्रकार से देखें</h2>
+  <ul class="varg">{% for g in k.groups %}
+    <li><a href="/kosh/sthal/?prakar={{ g.key }}">{{ g.naam }}</a> <span>{{ g.n }}</span></li>{% endfor %}
+  </ul>
+
+  <h2>कोश के और पृष्ठ</h2>
+  <ul class="mukhya">
+    <li><h3><a href="/kosh/van/">वन-सूचियाँ</a></h3><p>बारह वन और दूसरी सूचियाँ, हर ग्रन्थ की अलग।</p></li>
+    <li><h3><a href="/kosh/vivadit/">विवादित स्थल</a></h3><p>जिन स्थलों के एक से अधिक दावेदार हैं।</p></li>
+    <li><h3><a href="/kosh/granth/">ग्रन्थ और स्रोत</a></h3><p>किस ग्रन्थ में कौन से स्थल मिले।</p></li>
+    <li><h3><a href="/kosh/vidhi/">शोध-विधि</a></h3><p>कोश कैसे बना, उसकी सीमाएँ और जो नहीं मिला।</p></li>
+  </ul>
+
+  <h2>पहचान कितनी पक्की है</h2>
+  <p>ग्रन्थ में नाम मिलना एक बात है और आज का स्थान पहचानना दूसरी। ये शब्द केवल आज के स्थान की पहचान बताते हैं।</p>
+  <dl>{% for t in k.stars %}
+    <dt><a href="/kosh/sthal/?pahchan={{ t.key }}">{{ t.naam }}</a> ({{ t.n }})</dt><dd>{{ t.baat }}</dd>{% endfor %}
+  </dl>
+
+  <h2>कोश कैसे पढ़ें</h2>
+  <p>स्थल के पृष्ठ पर तीन बातें अलग रखी गई हैं: ग्रन्थ क्या कहते हैं, परम्परा क्या मानती है और इतिहास से क्या मिलता है। जो निश्चित नहीं है, वह भी साफ़ लिखा है।</p>
+  <p>एक जैसे नाम के दो स्थान अपने-आप एक नहीं माने गए। किसी ग्रन्थ में नाम न मिलने का अर्थ यह नहीं कि वह स्थान था ही नहीं।</p>
+</div>

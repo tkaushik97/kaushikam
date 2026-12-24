@@ -1,0 +1,95 @@
+---
+layout: base.njk
+pagination:
+  data: sthalPages
+  size: 1
+  alias: s
+permalink: "/kosh/{{ s.slug }}/"
+eleventyComputed:
+  title: "{{ s.naam }}"
+  description: "{{ s.saar[0] }}"
+---
+{% macro quotes(list) %}
+{% for g in list %}
+<section class="granth">
+  <h3>{{ g.naam }}</h3>
+  {% if g.kaal %}<p class="meta">{{ g.kaal }}</p>{% endif %}
+  {% if g.baat %}<p>{{ g.baat }}</p>{% endif %}
+  {% for q in g.quotes %}
+  <figure>
+    <blockquote{% if not g.braj %} lang="sa"{% endif %}>{% for l in q.lines %}{{ l }}{% if not loop.last %} ।<br>{% endif %}{% endfor %}</blockquote>
+    <p>{{ q.meaning }}</p>
+    <figcaption>{{ q.ref }}{% if q.doubtful %} · इस स्थल से सम्बन्ध सन्दिग्ध{% endif %} <span class="ulk">{{ q.id }}</span></figcaption>
+  </figure>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endmacro %}
+<style>
+.sthal h2{border-top:1px solid var(--line);padding-top:1.75rem;margin-top:3rem}
+.sthal h3{font:600 1.25rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:2rem 0 0}
+.sthal .granth .meta{margin-bottom:.75rem}
+.sthal figure{margin:1.25rem 0 2rem}
+.sthal blockquote{margin:0 0 .5rem;text-align:left;font-size:1.35rem;line-height:1.75}
+.sthal figure p{margin-bottom:.25rem}
+.sthal figcaption{color:var(--soft);font-size:1rem}
+.sthal .ulk{white-space:nowrap}
+.sthal .ulk::before{content:"· "}
+.sthal .path{margin:1.5rem 0 0}
+.sthal .path+h1{margin-top:.5rem}
+.sthal .naam{margin-bottom:1rem}
+.sthal .pahchan{background:var(--tint);padding:.75rem 1rem;border-radius:6px;margin-bottom:1.75rem}
+.sthal .pahchan p{margin:0}
+.sthal ul{padding-left:1.25rem;margin:0 0 1.25rem}
+.sthal li{margin-bottom:.6rem}
+.sthal details{margin-bottom:1.25rem}
+.sthal summary{cursor:pointer;color:var(--accent)}
+.sthal .points li,.sthal .srot li{overflow-wrap:anywhere}
+.sthal .srot{font-size:1rem}
+.sthal .anya{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:0;list-style:none}
+</style>
+<article class="sthal">
+  <p class="meta path"><a href="/kosh/">ब्रज स्थल कोश</a> · <a href="/kosh/sthal/">सभी स्थल</a></p>
+  <h1>{{ s.naam }}</h1>
+  <p class="meta naam">{{ s.prakar }}{% if s.anya %} · अन्य नाम: {{ s.anya }}{% endif %}</p>
+  <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
+  {% for p in s.saar %}<p>{{ p }}</p>{% endfor %}
+  <div class="pahchan"><p><strong>{{ s.label }}</strong></p><p>{{ s.labelBaat }}{% if s.star == "विवादित" %} <a href="/kosh/vivadit/#{{ s.id }}">दावेदार साथ-साथ देखें</a>{% endif %}</p></div>
+
+  <h2>ग्रन्थ क्या कहते हैं</h2>
+  <p>यहाँ चुने हुए उद्धरण हैं। कोश में इस स्थल के कुल {{ s.total }} उल्लेख दर्ज हैं।</p>
+  {{ quotes(s.granth) }}
+  <details>
+    <summary>किस ग्रन्थ या अभिलेख में कितने उल्लेख मिले</summary>
+    <ul>{% for c in s.counts %}<li>{{ c.name }}: {{ c.n }}</li>{% endfor %}</ul>
+    <p class="meta">संख्या उन वचनों की है जो कोश में दर्ज हुए, पूरे ग्रन्थ की नहीं।</p>
+  </details>
+
+  <h2>परम्परा क्या मानती है</h2>
+  {% for p in s.paramparaBaat %}<p>{{ p }}</p>{% endfor %}
+  {{ quotes(s.parampara) }}
+
+  <h2>इतिहास और अभिलेख</h2>
+  {% for p in s.itihas %}<p>{{ p }}</p>{% else %}<p>इस स्थल का कोई अभिलेख या तिथि वाला ऐतिहासिक प्रमाण कोश में अभी दर्ज नहीं है।</p>{% endfor %}
+
+  <h2>आज का स्थान</h2>
+  {% for p in s.sthanBaat %}<p>{{ p }}</p>{% endfor %}
+  {% if s.points.length %}
+  <ul class="points">{% for p in s.points %}
+    <li>{{ p.name }}: {{ p.lat }}, {{ p.lon }} (<a href="https://www.openstreetmap.org/?mlat={{ p.lat }}&amp;mlon={{ p.lon }}#map=15/{{ p.lat }}/{{ p.lon }}">मानचित्र पर देखें</a>)</li>{% endfor %}
+  </ul>
+  <p class="meta">निर्देशांक © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मौके पर जाँच नहीं हुई।</p>
+  {% endif %}
+
+  <h2>क्या निश्चित नहीं है</h2>
+  <ul>{% for p in s.anishchit %}<li>{{ p }}</li>{% endfor %}</ul>
+
+  <h2>इस पृष्ठ के स्रोत</h2>
+  <ul class="srot">{% for r in s.sources %}
+    <li>{% if r.kadi.length %}<a href="{{ r.kadi[0] }}">{{ r.shirshak }}</a>{% else %}{{ r.shirshak }}{% endif %}{% if r.varsh and r.varsh != "जाँच शेष" %}, {{ r.varsh }}{% endif %} <span class="ulk">{{ r.id }}</span></li>{% endfor %}
+  </ul>
+  {% if s.pending.length %}<p class="meta">इन संस्करणों से मिलान शेष है: {% for r in s.pending %}{{ r.shirshak }}{% if not loop.last %}; {% endif %}{% endfor %}।</p>{% endif %}
+
+  <h2>अन्य स्थल</h2>
+  <ul class="anya">{% for o in sthalPages %}{% if o.slug != s.slug %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}</ul>
+</article>

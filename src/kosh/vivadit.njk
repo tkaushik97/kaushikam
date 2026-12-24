@@ -1,0 +1,57 @@
+---
+layout: base.njk
+pagination:
+  data: koshAnya
+  size: 1
+  alias: a
+permalink: /kosh/vivadit/
+title: विवादित स्थल
+description: ब्रज के वे स्थल जिनकी आज की पहचान पर एक से अधिक दावे हैं।
+---
+<style>
+.kp .path{margin:1.5rem 0 0}
+.kp h1{margin-top:.5rem}
+.kp h2{border-top:1px solid var(--line);padding-top:1.75rem;margin-top:3rem}
+.kp h3{font:600 1.2rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:1.5rem 0 .25rem}
+.kp ul,.kp ol{padding-left:1.5rem;margin:0 0 1.25rem}
+.kp .davedar{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;list-style:none;padding:0}
+.kp .davedar li{background:var(--tint);border-radius:6px;padding:.75rem 1rem}
+.kp .davedar p{margin:0}
+.kp figure{margin:1.25rem 0 1.75rem}
+.kp blockquote{margin:0 0 .5rem;text-align:left;font-size:1.35rem;line-height:1.75}
+.kp figure p{margin-bottom:.25rem}
+.kp figcaption{color:var(--soft);font-size:1rem}
+.kp dt{font-weight:600}
+.kp dd{margin:0 0 .9rem}
+</style>
+<div class="kp">
+  <p class="meta path"><a href="/kosh/">ब्रज स्थल कोश</a></p>
+  <h1>{{ title }}</h1>
+  <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
+  <p>इन {{ a.vivad.length }} स्थलों के लिए एक से अधिक स्थान बताए जाते हैं। यहाँ सब दावेदार साथ-साथ हैं। कोश इनमें से किसी एक को सही नहीं ठहराता।</p>
+  <ul>{% for v in a.vivad %}<li><a href="#{{ v.id }}">{{ v.naam }}</a></li>{% endfor %}</ul>
+
+  {% for v in a.vivad %}
+  <section>
+  <h2 id="{{ v.id }}">{{ v.naam }}</h2>
+  <p>{{ v.prashna }}</p>
+  <ul class="davedar">{% for d in v.davedar %}
+    <li><p><strong>{{ d.naam }}</strong></p><p>{{ d.baat }}</p>{% if d.lat %}<p class="meta"><a href="https://www.openstreetmap.org/?mlat={{ d.lat }}&amp;mlon={{ d.lon }}#map=15/{{ d.lat }}/{{ d.lon }}">मानचित्र पर देखें</a></p>{% endif %}</li>{% endfor %}
+  </ul>
+  {% for q in v.quotes %}
+  <figure>
+    <blockquote>{% for l in q.lines %}{{ l }}{% if not loop.last %} ।<br>{% endif %}{% endfor %}</blockquote>
+    <p>{{ q.meaning }}</p>
+    <figcaption>{{ q.ref }}{% if q.doubtful %} · इस स्थल से सम्बन्ध सन्दिग्ध{% endif %} · {{ q.id }}</figcaption>
+  </figure>
+  {% endfor %}
+  <p>{{ v.tippani }}</p>
+  {% if v.slug %}<p><a href="/kosh/{{ v.slug }}/">{{ v.naam }} का पूरा पृष्ठ</a></p>{% endif %}
+  </section>
+  {% endfor %}
+
+  <h2>एक नाम, अलग स्थान</h2>
+  <p>इन नामों से भ्रम हो सकता है। कोश में इन्हें अलग रखा गया है।</p>
+  <dl>{% for e in a.ekNaam %}<dt>{{ e[0] }}</dt><dd>{{ e[1] }}</dd>{% endfor %}</dl>
+  <p class="meta">मानचित्र के बिन्दु © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>। मौके पर जाँच नहीं हुई।</p>
+</div>

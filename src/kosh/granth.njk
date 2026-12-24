@@ -1,0 +1,51 @@
+---
+layout: base.njk
+pagination:
+  data: koshAnya
+  size: 1
+  alias: a
+permalink: /kosh/granth/
+title: ग्रन्थ और स्रोत
+description: किस ग्रन्थ में ब्रज के कौन से स्थल मिले, और कोश के सभी स्रोत।
+---
+<style>
+.kp .path{margin:1.5rem 0 0}
+.kp h1{margin-top:.5rem}
+.kp h2{border-top:1px solid var(--line);padding-top:1.75rem;margin-top:3rem}
+.kp h3{font:600 1.2rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:1.5rem 0 .25rem}
+.kp ul,.kp ol{padding-left:1.5rem;margin:0 0 1.25rem}
+.kp details{border-top:1px solid var(--line);padding-block:.6rem}
+.kp summary{cursor:pointer}
+.kp summary span{color:var(--soft);font-size:1rem}
+.kp summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kp details p{margin:.5rem 0 .25rem}
+.kp .srot{list-style:none;padding:0}
+.kp .srot li{padding-block:.6rem;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.kp .srot p{margin:0}
+</style>
+<div class="kp">
+  <p class="meta path"><a href="/kosh/">ब्रज स्थल कोश</a></p>
+  <h1>{{ title }}</h1>
+  <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
+  <p>पहले भाग में ग्रन्थ के नाम पर दबाने से उसके स्थल खुलते हैं। दूसरे भाग में वे संस्करण, ई-पाठ और लेख हैं जिनका उपयोग हुआ या होना है।</p>
+  <p class="meta">संख्या कोश में दर्ज वचनों की है, पूरे ग्रन्थ की नहीं। किसी ग्रन्थ में नाम न मिलने का अर्थ यह नहीं कि वह वहाँ है ही नहीं।</p>
+
+  <h2>किस ग्रन्थ में कौन से स्थल</h2>
+  {% for p in a.parivar %}
+  <h3>{{ p.naam }}</h3>
+  {% if p.baat %}<p class="meta">{{ p.baat }}</p>{% endif %}
+  {% for g in p.granth %}<details>
+    <summary>{{ g.naam }} <span>· {{ g.n }} उल्लेख, {{ g.places.length }} स्थल</span></summary>
+    <p>{% for s in g.places %}<a href="{{ s.url }}">{{ s.naam }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  </details>
+  {% endfor %}{% endfor %}
+
+  {% for g in a.srotGroups %}
+  <h2>{{ g.naam }} ({{ g.rows.length }})</h2>
+  <p>{{ g.baat }}</p>
+  <ul class="srot">{% for r in g.rows %}
+    <li id="{{ r.id }}"><p>{% if r.url %}<a href="{{ r.url }}">{{ r.naam }}</a>{% else %}{{ r.naam }}{% endif %}</p>
+      <p class="meta">{{ r.prakar }}{% if r.kaun %} · {{ r.kaun }}{% endif %}{% if r.varsh %} · {{ r.varsh }}{% endif %}{% if r.license %} · लाइसेंस {{ r.license }}{% endif %} · {{ r.id }}</p></li>{% endfor %}
+  </ul>
+  {% endfor %}
+</div>

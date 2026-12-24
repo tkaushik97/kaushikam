@@ -1,0 +1,90 @@
+---
+layout: base.njk
+pagination:
+  data: koshSuchi
+  size: 1
+  alias: k
+permalink: /kosh/sthal/
+title: ब्रज के सभी स्थल
+description: ब्रज स्थल कोश की पूरी सूची, नाम, प्रकार और पहचान के अनुसार।
+---
+<style>
+.suchi .path{margin:1.5rem 0 0}
+.suchi h1{margin-top:.5rem}
+.suchi form{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem;margin:1.5rem 0 1rem}
+.suchi form div{min-width:0}
+.suchi form div:first-child{grid-column:1/-1}
+.suchi label{display:block;font-weight:600;font-size:1rem}
+.suchi input,.suchi select,.suchi button{font:inherit;width:100%;padding:.4rem .7rem;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.suchi button{width:auto;color:var(--accent);cursor:pointer}
+.suchi :is(input,select,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.suchi ol{list-style:none;margin:1rem 0 0;padding:0}
+.suchi li{padding-block:.9rem;border-top:1px solid var(--line)}
+.suchi h2{font:400 1.35rem/1.5 Tiro,"Nirmala UI",serif;margin:0}
+.suchi li p{margin:0;font-size:1rem}
+.suchi li .meta{margin:0}
+.suchi [hidden]{display:none}
+@media (max-width:30rem){.suchi form{grid-template-columns:1fr}}
+</style>
+<div class="suchi">
+  <p class="meta path"><a href="/kosh/">ब्रज स्थल कोश</a></p>
+  <h1>{{ title }}</h1>
+  <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
+  <form id="f" hidden>
+    <div><label for="q">नाम</label><input id="q" name="q" type="search" autocomplete="off" placeholder="गोवर्धन या Govardhan"></div>
+    <div><label for="prakar">प्रकार</label><select id="prakar" name="prakar"><option value="">सभी</option>{% for g in k.groups %}<option value="{{ g.key }}">{{ g.naam }} ({{ g.n }})</option>{% endfor %}</select></div>
+    <div><label for="pahchan">आज के स्थान की पहचान</label><select id="pahchan" name="pahchan"><option value="">सभी</option>{% for t in k.stars %}<option value="{{ t.key }}">{{ t.naam }} ({{ t.n }})</option>{% endfor %}</select></div>
+  </form>
+  <p id="n" aria-live="polite">{{ k.rows.length }} स्थल</p>
+  <p id="none" hidden>इस खोज से कोई स्थल नहीं मिला। नाम की दूसरी वर्तनी आज़माएँ या <button type="button" id="clear">सब दिखाएँ</button></p>
+  <ol id="list">{% for r in k.rows %}
+    <li id="{{ r.id }}" data-n="{{ r.names }}" data-g="{{ r.group }}" data-s="{{ r.star }}">
+      <h2>{% if r.slug %}<a href="/kosh/{{ r.slug }}/">{{ r.naam }}</a>{% else %}{{ r.naam }}{% endif %}</h2>
+      <p>{{ r.prakar }}{% if r.place %} · {{ r.place }}{% endif %} · {{ r.label }}</p>
+      <p class="meta">{{ r.total }} उल्लेख: {{ r.texts }}</p>
+    </li>{% endfor %}
+  </ol>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // वर्तनी के छोटे अन्तर मिटाना: कुंड/कुण्ड, बृंदावन/वृन्दावन, नुक़्ता।
+  const fold = (s) => s.normalize("NFD").replace(/\u093c/g, "").replace(/[ङञणनम]्(?=[क-ह])/g, "ं").replace(/ँ/g, "ं").replace(/ब/g, "व").replace(/[\s\-()]/g, "");
+  // अंग्रेज़ी अक्षरों की खोज केवल व्यंजनों के ढाँचे से मिलती है।
+  const C = {क:"k",ख:"kh",ग:"g",घ:"gh",ङ:"n",च:"ch",छ:"ch",ज:"j",झ:"jh",ञ:"n",ट:"t",ठ:"th",ड:"d",ढ:"dh",ण:"n",त:"t",थ:"th",द:"d",ध:"dh",न:"n",प:"p",फ:"ph",ब:"v",भ:"bh",म:"m",य:"y",र:"r",ल:"l",व:"v",श:"s",ष:"s",स:"s",ह:"h","ृ":"r","ं":"n","ँ":"n"};
+  const bones = (s) => /[a-z]/i.test(s)
+    ? s.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "").replace(/chh/g, "ch").replace(/sh/g, "s").replace(/w/g, "v").replace(/b(?!h)/g, "v").replace(/f/g, "ph").replace(/[aeiou]/g, "")
+    : [...s.normalize("NFD")].map((c) => C[c] ?? "").join("");
+  const rows = [...$("list").children].map((el) => {
+    const names = el.dataset.n.split(" | ");
+    return { el, hi: names.map(fold), en: names.map(bones) };
+  });
+  const form = $("f"), keys = ["q", "prakar", "pahchan"];
+  function show() {
+    const q = form.q.value.trim(), latin = /[a-z]/i.test(q), want = latin ? bones(q) : fold(q);
+    let n = 0;
+    const exact = [], rest = [];
+    for (const { el, hi, en } of rows) {
+      const all = latin ? en : hi;
+      const ok = (!q || (want && all.some((x) => x.includes(want))))
+        && (!form.prakar.value || el.dataset.g === form.prakar.value)
+        && (!form.pahchan.value || el.dataset.s === form.pahchan.value);
+      el.hidden = !ok;
+      n += ok;
+      (q && all.includes(want) ? exact : rest).push(el);
+    }
+    $("list").append(...exact, ...rest); // पूरा नाम मिले तो वह सबसे ऊपर
+    $("n").textContent = `${n} स्थल`;
+    $("none").hidden = n > 0;
+    const p = new URLSearchParams(keys.map((k) => [k, form[k].value.trim()]).filter(([, v]) => v));
+    try { history.replaceState(null, "", p.size ? `?${p}` : location.pathname); } catch {}
+  }
+  const p = new URLSearchParams(location.search);
+  for (const k of keys) form[k].value = p.get(k) ?? "";
+  form.addEventListener("input", show);
+  form.addEventListener("submit", (e) => { e.preventDefault(); show(); });
+  $("clear").addEventListener("click", () => { form.reset(); for (const k of keys) form[k].value = ""; show(); form.q.focus(); });
+  form.hidden = false;
+  show();
+})();
+</script>
