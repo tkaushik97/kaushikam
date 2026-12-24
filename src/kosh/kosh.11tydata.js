@@ -1,7 +1,7 @@
 // कोश के पृष्ठों का डेटा: data/ का मूल डेटा और lekh.js का लिखा हुआ भाग।
 import fs from "node:fs";
 import { places } from "./lekh.js";
-import { buildList } from "./suchi-data.js";
+import { buildList, groupOf } from "./suchi-data.js";
 import { buildMore } from "./anya-data.js";
 
 const STAR = {
@@ -66,6 +66,7 @@ function load() {
     used.delete(null);
     return {
       ...place, record, granth, parampara, points,
+      group: groupOf(record.prakar),
       star: record.pahchan_vishvasniyata,
       label: STAR[record.pahchan_vishvasniyata],
       counts: [...counts].map(([name, n]) => ({ name, n })),

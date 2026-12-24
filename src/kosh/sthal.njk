@@ -90,6 +90,7 @@ eleventyComputed:
   </ul>
   {% if s.pending.length %}<p class="meta">इन संस्करणों से मिलान शेष है: {% for r in s.pending %}{{ r.shirshak }}{% if not loop.last %}; {% endif %}{% endfor %}।</p>{% endif %}
 
-  <h2>अन्य स्थल</h2>
-  <ul class="anya">{% for o in sthalPages %}{% if o.slug != s.slug %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}</ul>
+  <h2>इसी प्रकार के और स्थल</h2>
+  <ul class="anya">{% for o in sthalPages %}{% if o.slug != s.slug and o.group == s.group %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}</ul>
+  <p><a href="/kosh/sthal/">सभी स्थल देखें</a></p>
 </article>

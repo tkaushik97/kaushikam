@@ -8,6 +8,7 @@ const GROUPS = [
   ["dev", "मन्दिर और देव-स्थल", ["देव-प्रतिमा", "देवस्थल", "देव-स्थल", "देवीस्थल", "देवी और सरोवर", "शिव", "शिवस्थल", "शिवलिङ्ग", "तीर्थ और शिव"]],
   ["lila", "लीला-स्थल और अन्य", ["लीला-स्थल", "कथा-स्थल", "जन्म-स्थल", "यज्ञस्थल और उपवन", "रेतीला तट", "मार्ग", "आश्रम", "स्थल", "स्थान", "क्षेत्र"]],
 ];
+export const groupOf = (prakar) => GROUPS.find(([, , kinds]) => kinds.includes(prakar))?.[0];
 const STARS = [
   ["dridh", "दृढ़", "नाम और स्थान का मेल स्पष्ट है।"],
   ["sambhavya", "सम्भाव्य", "प्रमाण मिलते हैं, पर पूरे नहीं।"],
@@ -17,7 +18,7 @@ const STARS = [
 ];
 const known = (s) => s && !/^(जाँच शेष|स्रोत प्राप्त नहीं)/.test(s);
 
-// मुखपृष्ठ पर परिचय के साथ दिखने वाले स्थल; बाकी केवल नाम से।
+// मुखपृष्ठ पर परिचय के साथ दिखने वाले स्थल; बाकी केवल नाम से, प्रकार के अनुसार।
 const HOME = ["mathura", "vrindavan", "govardhan", "gokul", "radhakund", "yamuna"];
 
 export function buildList(sthal, ullekh, pages, label) {
@@ -45,6 +46,10 @@ export function buildList(sthal, ullekh, pages, label) {
     groups: GROUPS.map(([key, naam]) => ({ key, naam, n: count("group", key) })),
     stars: STARS.map(([key, name, baat]) => ({ key, naam: label[name], baat, n: count("star", key) })),
     main: HOME.map((s) => pages.find((p) => p.slug === s)).map((p) => ({ slug: p.slug, naam: p.naam, prakar: p.prakar, saar: p.saar[0], label: p.label })),
-    more: pages.filter((p) => !HOME.includes(p.slug)).map((p) => ({ slug: p.slug, naam: p.naam })).sort((a, b) => a.naam.localeCompare(b.naam, "hi")),
+    pageCount: pages.length,
+    more: GROUPS.map(([key, naam]) => ({
+      naam,
+      pages: pages.filter((p) => p.group === key && !HOME.includes(p.slug)).map((p) => ({ slug: p.slug, naam: p.naam })).sort((a, b) => a.naam.localeCompare(b.naam, "hi")),
+    })).filter((g) => g.pages.length),
   };
 }

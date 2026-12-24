@@ -23,6 +23,9 @@ description: ब्रज के वन, कुण्ड, घाट, ग्र�
 .kosh .varg{padding:0;list-style:none}
 .kosh .varg li{display:flex;justify-content:space-between;gap:1rem;padding-block:.45rem;border-top:1px solid var(--line)}
 .kosh .aur{font:600 1.25rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:1rem 0 .25rem}
+.kosh details{margin:0 0 .75rem}
+.kosh summary{cursor:pointer;color:var(--accent)}
+.kosh details .naam{margin:.5rem 0 1rem}
 .kosh .naam{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:0;list-style:none}
 .kosh dl{margin:0}
 .kosh dt{font-weight:600}
@@ -49,7 +52,11 @@ description: ब्रज के वन, कुण्ड, घाट, ग्र�
   </ul>
 
   <h3 class="aur">और स्थल</h3>
-  <ul class="naam">{% for p in k.more %}<li><a href="/kosh/{{ p.slug }}/">{{ p.naam }}</a></li>{% endfor %}</ul>
+  <p>कुल {{ k.pageCount }} स्थलों के अलग पृष्ठ बने हैं। प्रकार चुनकर नाम देखें।</p>
+  {% for g in k.more %}<details>
+    <summary>{{ g.naam }} ({{ g.pages.length }})</summary>
+    <ul class="naam">{% for p in g.pages %}<li><a href="/kosh/{{ p.slug }}/">{{ p.naam }}</a></li>{% endfor %}</ul>
+  </details>{% endfor %}
 
   <h2>प्रकार से देखें</h2>
   <ul class="varg">{% for g in k.groups %}
