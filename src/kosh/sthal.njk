@@ -56,21 +56,23 @@ eleventyComputed:
   {% for p in s.saar %}<p>{{ p }}</p>{% endfor %}
   <div class="pahchan"><p><strong>{{ s.label }}</strong></p><p>{{ s.labelBaat }}{% if s.star == "विवादित" %} <a href="/kosh/vivadit/#{{ s.id }}">दावेदार साथ-साथ देखें</a>{% endif %}</p></div>
 
-  <h2>ग्रन्थ क्या कहते हैं</h2>
-  <p>यहाँ चुने हुए उद्धरण हैं। कोश में इस स्थल के कुल {{ s.total }} उल्लेख दर्ज हैं।</p>
+  {% if s.chhota %}<p>कोश में इस स्थल {% if s.total == 1 %}का केवल एक उल्लेख दर्ज है{% else %}के केवल {{ s.total }} उल्लेख दर्ज हैं{% endif %}, इसलिए यह पृष्ठ छोटा है।</p>{% endif %}
+
+  {% if s.granth.length %}<h2>ग्रन्थ क्या कहते हैं</h2>
+  {% if not s.chhota %}<p>यहाँ चुने हुए उद्धरण हैं। कोश में इस स्थल के कुल {{ s.total }} उल्लेख दर्ज हैं।</p>{% endif %}
   {{ quotes(s.granth) }}
-  <details>
+  {% endif %}{% if not s.chhota %}<details>
     <summary>किस ग्रन्थ या अभिलेख में कितने उल्लेख मिले</summary>
     <ul>{% for c in s.counts %}<li>{{ c.name }}: {{ c.n }}</li>{% endfor %}</ul>
     <p class="meta">संख्या उन वचनों की है जो कोश में दर्ज हुए, पूरे ग्रन्थ की नहीं।</p>
-  </details>
+  </details>{% endif %}
 
-  <h2>परम्परा क्या मानती है</h2>
+  {% if s.parampara.length or s.paramparaBaat %}<h2>परम्परा क्या मानती है</h2>
   {% for p in s.paramparaBaat %}<p>{{ p }}</p>{% endfor %}
-  {{ quotes(s.parampara) }}
+  {{ quotes(s.parampara) }}{% endif %}
 
-  <h2>इतिहास और अभिलेख</h2>
-  {% for p in s.itihas %}<p>{{ p }}</p>{% else %}<p>इस स्थल का कोई अभिलेख या तिथि वाला ऐतिहासिक प्रमाण कोश में अभी दर्ज नहीं है।</p>{% endfor %}
+  {% if s.itihas.length or not s.chhota %}<h2>इतिहास और अभिलेख</h2>
+  {% for p in s.itihas %}<p>{{ p }}</p>{% else %}<p>इस स्थल का कोई अभिलेख या तिथि वाला ऐतिहासिक प्रमाण कोश में अभी दर्ज नहीं है।</p>{% endfor %}{% endif %}
 
   <h2>आज का स्थान</h2>
   {% for p in s.sthanBaat %}<p>{{ p }}</p>{% endfor %}
@@ -90,7 +92,10 @@ eleventyComputed:
   </ul>
   {% if s.pending.length %}<p class="meta">इन संस्करणों से मिलान शेष है: {% for r in s.pending %}{{ r.shirshak }}{% if not loop.last %}; {% endif %}{% endfor %}।</p>{% endif %}
 
-  <h2>इसी प्रकार के और स्थल</h2>
-  <ul class="anya">{% for o in sthalPages %}{% if o.slug != s.slug and o.group == s.group %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}</ul>
+  <h2>और स्थल</h2>
+  <details>
+    <summary>इसी प्रकार के और स्थल</summary>
+    <ul class="anya">{% for o in sthalPages %}{% if o.slug != s.slug and o.group == s.group %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}</ul>
+  </details>
   <p><a href="/kosh/sthal/">सभी स्थल देखें</a></p>
 </article>

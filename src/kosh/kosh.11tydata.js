@@ -1,6 +1,7 @@
 // कोश के पृष्ठों का डेटा: data/ का मूल डेटा और lekh.js का लिखा हुआ भाग।
 import fs from "node:fs";
 import { places } from "./lekh.js";
+import { chhote, granthKaal } from "./lekh-chhote.js";
 import { buildList, groupOf } from "./suchi-data.js";
 import { buildMore } from "./anya-data.js";
 
@@ -44,7 +45,22 @@ function load() {
     };
   };
 
-  const sthalPages = places.map((place) => {
+  // छोटे पृष्ठ: सभी दर्ज उल्लेख, ग्रन्थ के अनुसार; स्थान का वाक्य डेटा से।
+  const expand = (p) => {
+    const { ullekh: ids, sthan, prakar } = sthal.get(p.id);
+    const list = new Map();
+    for (const id of ids) {
+      const u = ullekh.get(id), info = granthKaal(u), naam = info.naam ?? u.granth.replace(/ \((संग्रह|स्तवावली|सप्तखण्डात्मक|ग्राउस में उद्धृत)\)$/, "");
+      if (!list.has(naam)) list.set(naam, { ...info, naam, ids: [] });
+      list.get(naam).ids.push(Number(id.slice(4)));
+    }
+    const place = /^(जाँच शेष|स्रोत प्राप्त नहीं)/.test(sthan.gram_nagar) ? "" : `${sthan.gram_nagar}, ज़िला ${sthan.janapad}, ${sthan.janapad === "डीग" ? "राजस्थान" : "उत्तर प्रदेश"}।${sthan.nirdeshank ? "" : " निर्देशांक किसी जाँचे हुए स्रोत में नहीं मिला।"}`;
+    return { ...p, prakar: prakar.replace(" (सन्दिग्ध)", ""),
+      granth: [...list.values()].filter((g) => !g.parampara), parampara: [...list.values()].filter((g) => g.parampara),
+      sthanBaat: [p.sthan ?? (place || "आज का स्थान ज्ञात नहीं है, इसलिए निर्देशांक नहीं दिया गया।")] };
+  };
+
+  const sthalPages = [...places, ...chhote.map(expand)].map((place) => {
     const record = sthal.get(place.id);
     const used = new Set(place.srot);
     const cite = (n) => {
