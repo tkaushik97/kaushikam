@@ -20,13 +20,46 @@ description: ब्रज के वन, कुण्ड, घाट, ग्र�
 .kosh .mukhya li{padding-block:1rem;border-top:1px solid var(--line)}
 .kosh .mukhya h3{font:400 1.45rem/1.5 Tiro,"Nirmala UI",serif;margin:0}
 .kosh .mukhya p{margin:0}
-.kosh .varg{padding:0;list-style:none}
-.kosh .varg li{display:flex;justify-content:space-between;gap:1rem;padding-block:.45rem;border-top:1px solid var(--line)}
-.kosh .aur{font:600 1.25rem/1.6 Mukta,"Nirmala UI",sans-serif;margin:1rem 0 .25rem}
-.kosh details{margin:0 0 .75rem}
-.kosh summary{cursor:pointer;color:var(--accent)}
-.kosh details .naam{margin:.5rem 0 1rem}
-.kosh .naam{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:0;list-style:none}
+.kosh .kram{display:flex;gap:.5rem;margin:0 0 1rem}
+.kosh .kram[hidden]{display:none}
+.kosh .kram button{flex:1;max-width:12rem;background:var(--bg);border-color:var(--soft);color:var(--ink)}
+.kosh .kram [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.kosh .ped,.kosh .ped ul{list-style:none;margin:0;padding:0}
+.kosh .ped>li{border-top:1px solid var(--line)}
+.kosh .ped>li:last-child{border-bottom:1px solid var(--line)}
+.kosh .ped summary{display:flex;align-items:baseline;gap:.6rem;padding-block:.45rem;cursor:pointer;list-style:none}
+.kosh .ped summary::-webkit-details-marker{display:none}
+.kosh .ped summary::before{content:"+";flex:none;width:1ch;color:var(--accent);font-weight:600}
+.kosh .ped [open]>summary::before{content:"−"}
+.kosh .ped summary span{margin-left:auto;color:var(--soft);font-size:1rem}
+.kosh .ped summary:hover{color:var(--accent)}
+.kosh .ped summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kosh .ped>li>details>summary{font:400 1.35rem/1.6 Tiro,"Nirmala UI",serif}
+.kosh .ped>li>details>summary span{font-family:Mukta,"Nirmala UI",sans-serif}
+.kosh .ped ul{margin-left:.5ch;padding-bottom:.75rem}
+.kosh .ped ul li{position:relative;padding-left:1.5rem;border-left:1px solid var(--soft)}
+.kosh .ped ul li:last-child{border-left-color:transparent}
+.kosh .ped ul li::before{content:"";position:absolute;left:-1px;top:0;width:1.1rem;height:1.35rem;border:solid var(--soft);border-width:0 0 1px 1px}
+.kosh .ped a{display:inline-block;padding-block:.3rem}
+#ped{--nabh1:#fff6df;--nabh2:#fbd9a5;--bimb:#fff;--p1:#2f6b34;--p2:#3f8440;--p3:#5a9e4c;--p4:#24562c;--chhal1:#8a5d38;--chhal2:#5b3a20;--dhara:#7fae5a;--jal1:#5aa3bd;--jal2:#2f7592;--lahar:#d8f0f5;position:relative;overflow:hidden;border-radius:1.25rem;margin-bottom:1.5rem;background:linear-gradient(var(--nabh1),var(--nabh2))}
+@media (prefers-color-scheme:dark){ #ped{--nabh1:#0c1433;--nabh2:#34477c;--bimb:#fdf3cf;--p1:#1f4d33;--p2:#2a6040;--p3:#3b774b;--p4:#163a28;--chhal1:#6d4a30;--chhal2:#3b2617;--dhara:#2c5138;--jal1:#2c5f86;--jal2:#173a5c;--lahar:#a9cbe6}}
+#ped[hidden]{display:none}
+#ped svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ped a{position:absolute;text-align:center;text-decoration:none;animation:ugna .45s ease-out backwards}
+#ped small{display:block;font-size:.8125rem;line-height:1.3}
+#ped .phool{display:flex;flex-direction:column;justify-content:center;border-radius:50%;padding:.5rem;font-weight:600;font-size:1rem;line-height:1.25;color:#3a1c02;background:radial-gradient(circle at 38% 30%,#ffeaa0,#fbc04a 48%,#ee9a2b);box-shadow:0 5px 12px #0005}
+#ped .phool small{font-weight:400}
+@media (min-width:44rem){ #ped .phool{font-size:1.125rem} #ped .phool small{font-size:.9375rem}}
+#ped .patta{padding:.3rem 1rem;font-size:1.0625rem;line-height:1.5;color:#1d3a12;background:linear-gradient(160deg,#f7fbdc,#cfe6a0);border-radius:1.3rem .25rem;box-shadow:0 3px 7px #0004}
+#ped .patta:nth-of-type(even){border-radius:.25rem 1.3rem}
+#ped .mool{padding:.3rem 1.1rem;font-size:1.0625rem;line-height:1.4;color:#3a1c02;background:#f8e6c3;border:2px solid #b98647;border-radius:.6rem;box-shadow:0 3px 6px #0004}
+#ped .mool[aria-current]{font-weight:600}
+#ped a:is(:hover,:focus-visible){transform:scale(1.06);z-index:1}
+#ped a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){ #ped a{transition:transform .15s}}
+.kosh .kram{justify-content:center}
+@keyframes ugna{from{opacity:0;transform:scale(.6)}}
+@media (prefers-reduced-motion:reduce){ #ped a{animation:none}}
 .kosh dl{margin:0}
 .kosh dt{font-weight:600}
 .kosh dd{margin:0 0 .9rem}
@@ -44,23 +77,31 @@ description: ब्रज के वन, कुण्ड, घाट, ग्र�
   </form>
   <p class="meta">हिन्दी या अंग्रेज़ी अक्षरों में लिख सकते हैं, जैसे गोवर्धन या Govardhan। <a href="/kosh/sthal/">सभी स्थल देखें</a></p>
 
+  <h2 id="vriksh">ब्रज के स्थलों का वृक्ष</h2>
+  <p>यह ब्रज का कदम्ब है। किसी फूल को छूने पर उसके भीतर की शाखाएँ खुलती हैं। पत्तों पर स्थलों के नाम हैं। तने पर लिखा नाम छूने से पीछे लौटते हैं।</p>
+  <div class="kram" role="group" aria-label="सूची का क्रम" hidden>
+    <button type="button" data-v="prakar" aria-pressed="true">प्रकार से</button>
+    <button type="button" data-v="kshetra" aria-pressed="false">क्षेत्र से</button>
+  </div>
+{% macro ped(list) %}<ul class="ped">{% for a in list %}
+      <li><details><summary>{{ a.naam }} <span>{{ a.n }}</span></summary>
+        <ul>{% for b in a.shakha %}
+          <li><details><summary>{{ b.naam }} <span>{{ b.n }}</span></summary>
+            <ul>{% for p in b.pages %}<li><a href="/kosh/{{ p.slug }}/">{{ p.naam }}</a></li>{% endfor %}</ul>
+          </details></li>{% endfor %}
+        </ul>
+      </details></li>{% endfor %}
+    </ul>{% endmacro %}
+  <div id="ped" hidden></div>
+  <div id="v-prakar">{{ ped(k.vriksh.prakar) }}</div>
+  <div id="v-kshetra" hidden>{{ ped(k.vriksh.kshetra) }}</div>
+  <p class="meta">स्थल उसी क्षेत्र में रखा गया है जो किसी ग्रन्थ या पुराने विवरण से मिलता है। कुछ की पहचान केवल सम्भावित है। यह हर स्थल के पृष्ठ पर लिखा है।</p>
+
   <h2>प्रमुख स्थल</h2>
   <ul class="mukhya">{% for p in k.main %}
     <li><h3><a href="/kosh/{{ p.slug }}/">{{ p.shirshak }}</a></h3>
       <p>{{ p.saar }}</p>
       <p class="meta">{{ p.prakar }} · {{ p.label }}</p></li>{% endfor %}
-  </ul>
-
-  <h3 class="aur">और स्थल</h3>
-  <p>कुल {{ k.pageCount }} स्थलों के अलग पृष्ठ बने हैं। प्रकार चुनकर नाम देखें।</p>
-  {% for g in k.more %}<details>
-    <summary>{{ g.naam }} ({{ g.pages.length }})</summary>
-    <ul class="naam">{% for p in g.pages %}<li><a href="/kosh/{{ p.slug }}/">{{ p.naam }}</a></li>{% endfor %}</ul>
-  </details>{% endfor %}
-
-  <h2>प्रकार से देखें</h2>
-  <ul class="varg">{% for g in k.groups %}
-    <li><a href="/kosh/sthal/?prakar={{ g.key }}">{{ g.naam }}</a> <span>{{ g.n }}</span></li>{% endfor %}
   </ul>
 
   <h2>कोश के और पृष्ठ</h2>
@@ -81,3 +122,146 @@ description: ब्रज के वन, कुण्ड, घाट, ग्र�
   <p>हर पृष्ठ कथा से शुरू होता है। उसके नीचे “यह कथा कहाँ से आई” में हर भाग का स्रोत है। उसके बाद पूरा शोध है, जहाँ तीन बातें अलग रखी गई हैं: ग्रन्थ क्या कहते हैं, परम्परा क्या मानती है और इतिहास से क्या मिलता है। जो निश्चित नहीं है, वह भी साफ़ लिखा है।</p>
   <p>एक जैसे नाम के दो स्थान अपने-आप एक नहीं माने गए। किसी ग्रन्थ में नाम न मिलने का अर्थ यह नहीं कि वह स्थान था ही नहीं।</p>
 </div>
+<script>
+(() => {
+  // नीचे की सूची से ही वृक्ष बनता है; JavaScript बन्द हो तो वही सूची दिखती है।
+  const box = document.querySelector(".kram"), buttons = [...box.children], ped = document.getElementById("ped");
+  const kids = (ul) => [...ul.children].map((li) => {
+    const d = li.querySelector(":scope > details");
+    if (!d) return { naam: li.textContent.trim(), href: li.firstElementChild.getAttribute("href") };
+    const s = d.querySelector("summary"), n = s.querySelector("span").textContent;
+    return { naam: s.firstChild.textContent.trim(), n, kids: kids(d.querySelector("ul")) };
+  });
+  const trees = {};
+  for (const b of buttons) {
+    const el = document.getElementById("v-" + b.dataset.v);
+    trees[b.dataset.v] = { naam: "ब्रज", kids: kids(el.querySelector("ul")) };
+    el.hidden = true;
+  }
+  box.hidden = ped.hidden = false;
+
+  // पता: #kshetra/3/1 यानी क्षेत्र वाला वृक्ष, चौथी शाखा, दूसरी उपशाखा। Back बटन एक शाखा पीछे लाता है।
+  const read = () => {
+    const [v, ...path] = location.hash.slice(1).split("/");
+    const view = trees[v] ? v : "prakar", trunk = [{ node: trees[view], href: "#" + view }];
+    for (const i of path) {
+      const next = trunk.at(-1).node.kids?.[i];
+      if (!next?.kids) break;
+      trunk.push({ node: next, href: trunk.at(-1).href + "/" + i });
+    }
+    return { view, trunk };
+  };
+  const link = (node, href, cls) => {
+    const a = document.createElement("a");
+    a.href = href; a.className = cls; a.textContent = node.naam;
+    if (node.n) a.append(Object.assign(document.createElement("small"), { textContent: node.n + " स्थल" }));
+    ped.append(a);
+    return a;
+  };
+  // हर वृक्ष अपनी जगह हर बार एक जैसा बने, इसलिए तय क्रम वाली यादृच्छिक संख्याएँ।
+  const dice = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const draw = () => {
+    const { view, trunk } = read(), here = trunk.at(-1), names = !here.node.kids[0].kids;
+    for (const b of buttons) b.setAttribute("aria-pressed", b.dataset.v === view);
+    ped.textContent = "";
+    const screen = document.documentElement.clientWidth, W = screen < 700 ? screen : Math.min(screen - 32, 960);
+    ped.style.width = W + "px";
+    ped.style.marginLeft = (ped.parentElement.clientWidth - W) / 2 + "px";
+    ped.style.borderRadius = screen < 700 ? 0 : "";
+    const mid = W / 2, room = Math.min(W - 24, names ? 760 : 800), D = Math.min(138, Math.floor((room - 20) / 3)), gap = names ? 14 : 10;
+
+    // फूल या पत्ते पंक्तियों में: ऊपर कम, बीच में अधिक, ताकि मुकुट गोल दिखे।
+    const items = here.node.kids.map((k, i) => {
+      const a = link(k, k.href ?? here.href + "/" + i, k.href ? "patta" : "phool");
+      if (names) a.style.maxWidth = room + "px"; else a.style.width = a.style.height = D + "px";
+      a.style.animationDelay = Math.min(i * 25, 400) + "ms";
+      return { a, w: a.offsetWidth, h: a.offsetHeight };
+    });
+    const rows = [];
+    let row, used;
+    for (const it of items) {
+      const limit = room * (rows.length < 2 ? (names && rows.length === 0 ? .6 : .72) : rows.length % 2 ? .87 : 1);
+      if (!row || used + gap + it.w > limit) { rows.push(row = []); used = -gap; }
+      row.push(it); used += gap + it.w; row.w = used;
+    }
+    let y = 84;
+    const crown = [];
+    for (const r of rows) {
+      const h = Math.max(...r.map((i) => i.h));
+      let x = mid - r.w / 2;
+      for (const it of r) {
+        it.x = x + it.w / 2;
+        it.y = y + h / 2 + (names ? 10 : 22) * ((it.x - mid) / (room / 2)) ** 2;
+        it.a.style.left = x + "px";
+        it.a.style.top = it.y - it.h / 2 + "px";
+        x += it.w + gap;
+      }
+      crown.push({ y: y + h / 2, h: h / 2, w: Math.max(r.w / 2, W * .2) });
+      y += h + (names ? 20 : 6);
+    }
+    const low = y + 34;
+    // तने पर: अभी की शाखा, उसके नीचे पिछली, सबसे नीचे ब्रज।
+    y = low + 34;
+    for (const t of [...trunk].reverse()) {
+      const a = link(t.node, t.href, "mool");
+      if (t === here) a.setAttribute("aria-current", "true");
+      a.style.left = mid - a.offsetWidth / 2 + "px";
+      a.style.top = y + "px";
+      y += a.offsetHeight + 14;
+    }
+    const base = y + 26, H = base + 74, R = dice(7 + here.node.kids.length * 31), n = (v) => v.toFixed(1);
+    ped.style.height = H + "px";
+
+    // मुकुट: पहले गहरा आकार, फिर उस पर बिखरे पत्ते।
+    let mass = "", leaves = "";
+    const ball = (x, y, r) => { mass += '<circle cx="' + n(x) + '" cy="' + n(y) + '" r="' + n(r) + '"/>'; };
+    const leaf = (x, y) => { leaves += '<use href="#pat" fill="var(--p' + (1 + Math.floor(R() * 4)) + ')" transform="translate(' + n(x) + " " + n(y) + ") rotate(" + Math.round(R() * 360) + ") scale(" + (.75 + R() * .7).toFixed(2) + ')"/>'; };
+    ball(mid, crown[0].y + 14, crown[0].h + 48);
+    crown.forEach((c) => {
+      const end = c.w + Math.min(8, W / 2 - c.w), tall = c.h + 8;
+      mass += '<rect x="' + n(mid - end) + '" y="' + n(c.y - tall) + '" width="' + n(2 * end) + '" height="' + n(2 * tall + 5) + '" rx="' + n(tall) + '"/>';
+      // किनारे पर पत्तों के गोल गुच्छे, बीच की ओर थोड़े ऊँचे।
+      for (let x = -end + 18; x <= end - 12; x += 34 + R() * 12) {
+        const rise = 14 * (1 - (x / end) ** 2);
+        for (const s of [-1, 1]) {
+          const cy = c.y + s * (tall - 10 + rise * (s < 0 ? 1 : .3)), r = 24 + R() * 9;
+          ball(mid + x, cy, r);
+          for (let k = 0; k < 7; k++) { const a = R() * 6.283, d = r * (.55 + R() * .6); leaf(mid + x + Math.cos(a) * d, cy + Math.sin(a) * d); }
+        }
+      }
+      for (const s of [-1, 1]) for (let k = 0; k < 9 + c.h / 3; k++) leaf(mid + s * (end - 14 + R() * 26), c.y + (R() * 2 - 1) * tall);
+      for (let k = 0; k < c.w * c.h / 110; k++) leaf(mid + (R() * 2 - 1) * end, c.y + (R() * 2 - 1) * tall);
+    });
+    const top = crown[0].y;
+    const limbs = items.map((it) => {
+      const from = Math.min(it.y + (names ? 46 : 84), low + 20);
+      return '<path d="M' + n(mid) + " " + n(from) + "Q" + n(mid + (it.x - mid) * .35) + " " + n(it.y + 14) + " " + n(it.x) + " " + n(it.y) + '"/>';
+    }).join("");
+    const rays = names ? "" : items.map((it) => '<circle cx="' + n(it.x) + '" cy="' + n(it.y) + '" r="' + n(D / 2 + 1) + '"/>').join("");
+    const w = W < 500 ? 17 : 26;
+    const bark = "M" + n(mid - 3) + " " + n(top) + "C" + n(mid - 5) + " " + n(low - 60) + " " + n(mid - w) + " " + n(low) + " " + n(mid - w) + " " + n(low + 40) + "C" + n(mid - w - 2) + " " + n(base - 50) + " " + n(mid - w - 8) + " " + n(base - 14) + " " + n(mid - w * 3.4) + " " + n(base + 6) + "Q" + n(mid - w) + " " + n(base - 4) + " " + n(mid - w * .6) + " " + n(base + 12) + "Q" + n(mid) + " " + n(base - 2) + " " + n(mid + w * .7) + " " + n(base + 12) + "Q" + n(mid + w) + " " + n(base - 4) + " " + n(mid + w * 3.4) + " " + n(base + 6) + "C" + n(mid + w + 8) + " " + n(base - 14) + " " + n(mid + w + 2) + " " + n(base - 50) + " " + n(mid + w) + " " + n(low + 40) + "C" + n(mid + w) + " " + n(low) + " " + n(mid + 5) + " " + n(low - 60) + " " + n(mid + 3) + " " + n(top) + "Z";
+    const wave = (at, amp) => { let d = "M-20 " + at; for (let x = -20; x < W + 40; x += 40) d += "q10 " + -amp + " 20 0t20 0"; return d; };
+    const lotus = (x, at, s) => '<g transform="translate(' + n(x) + " " + n(at) + ") scale(" + s + ')"><ellipse cy="5" rx="24" ry="5" fill="var(--p2)"/><g fill="#f3a6bf"><path d="M0 4Q-24 2-22-8Q-8-8 0 4Z"/><path d="M0 4Q24 2 22-8Q8-8 0 4Z"/></g><g fill="#fbd0dd"><path d="M0 4Q-18-6-11-17Q0-10 0 4Z"/><path d="M0 4Q18-6 11-17Q0-10 0 4Z"/></g><path fill="#fff0f4" d="M0 4Q-9-10 0-21Q9-10 0 4Z"/></g>';
+    ped.insertAdjacentHTML("afterbegin", '<svg aria-hidden="true"><defs><path id="pat" d="M-13 0Q-3-9 13 0Q-3 9-13 0Z"/><linearGradient id="chhal"><stop stop-color="var(--chhal2)"/><stop offset=".4" stop-color="var(--chhal1)"/><stop offset="1" stop-color="var(--chhal2)"/></linearGradient><linearGradient id="jal" x2="0" y2="1"><stop stop-color="var(--jal1)"/><stop offset="1" stop-color="var(--jal2)"/></linearGradient></defs>'
+      + '<circle cx="' + n(W * .87) + '" cy="50" r="42" fill="var(--bimb)" opacity=".25"/><circle cx="' + n(W * .87) + '" cy="50" r="26" fill="var(--bimb)" opacity=".9"/>'
+      + '<path fill="var(--dhara)" d="M0 ' + n(base + 4) + "Q" + n(mid) + " " + n(base - 34) + " " + W + " " + n(base + 4) + "V" + H + 'H0Z"/>'
+      + '<path fill="url(#jal)" d="' + wave(base + 28, 5) + "V" + H + 'H-20Z"/><g fill="none" stroke="var(--lahar)" stroke-width="1.5" opacity=".55"><path d="' + wave(base + 42, 5) + '"/><path d="' + wave(base + 58, 4) + '"/></g>'
+      + '<g fill="var(--p4)">' + mass + "</g>" + leaves
+      + '<g fill="none" stroke="var(--chhal2)" stroke-linecap="round" stroke-width="' + (names ? 3 : 7) + '">' + limbs + '</g><path fill="url(#chhal)" d="' + bark + '"/>'
+      + '<g fill="none" stroke="#fff3c9" stroke-width="8" stroke-dasharray="1.6 3">' + rays + "</g>"
+      + lotus(W * .13, base + 46, 1) + lotus(W * .84, base + 54, .8) + "</svg>");
+  };
+  draw();
+  document.fonts?.ready.then(draw);
+  let width = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; draw(); } });
+  addEventListener("hashchange", () => {
+    const inside = ped.contains(document.activeElement);
+    draw();
+    if (!inside && document.activeElement !== document.body) return;
+    ped.querySelector("[aria-current]").focus({ preventScroll: true });
+    box.scrollIntoView({ block: "start" });
+  });
+  box.addEventListener("click", (e) => { if (e.target.dataset.v) location.hash = e.target.dataset.v; });
+})();
+</script>

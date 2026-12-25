@@ -1,3 +1,5 @@
+import { buildTree } from "./kshetra.js";
+
 // कोश के मुखपृष्ठ और स्थल-सूची का डेटा: सभी 247 स्थल, थोड़े से प्रकारों में बाँटे हुए।
 const GROUPS = [
   ["van", "वन", ["वन", "वन और तीर्थ", "वन (सन्दिग्ध)", "वन-स्थल", "वन-खण्ड", "सीमा-वन", "वन या देवस्थल", "पुष्प-वन या सरोवर"]],
@@ -18,7 +20,7 @@ const STARS = [
 ];
 const known = (s) => s && !/^(जाँच शेष|स्रोत प्राप्त नहीं)/.test(s);
 
-// मुखपृष्ठ पर परिचय के साथ दिखने वाले स्थल; बाकी केवल नाम से, प्रकार के अनुसार।
+// मुखपृष्ठ पर परिचय के साथ दिखने वाले स्थल; बाकी सब वृक्ष में हैं।
 const HOME = ["mathura", "vrindavan", "govardhan", "gokul", "radhakund", "yamuna"];
 
 export function buildList(sthal, ullekh, pages, label) {
@@ -46,10 +48,6 @@ export function buildList(sthal, ullekh, pages, label) {
     groups: GROUPS.map(([key, naam]) => ({ key, naam, n: count("group", key) })),
     stars: STARS.map(([key, name, baat]) => ({ key, naam: label[name], baat, n: count("star", key) })),
     main: HOME.map((s) => pages.find((p) => p.slug === s)).map((p) => ({ slug: p.slug, naam: p.naam, prakar: p.prakar, saar: p.katha?.vivaran ?? p.saar[0], shirshak: p.katha?.shirshak ?? p.naam, label: p.label })),
-    pageCount: pages.length,
-    more: GROUPS.map(([key, naam]) => ({
-      naam,
-      pages: pages.filter((p) => p.group === key && !HOME.includes(p.slug)).map((p) => ({ slug: p.slug, naam: p.naam })).sort((a, b) => a.naam.localeCompare(b.naam, "hi")),
-    })).filter((g) => g.pages.length),
+    vriksh: buildTree(pages, GROUPS.map(([key, naam]) => ({ key, naam }))),
   };
 }
