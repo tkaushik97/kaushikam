@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import { places } from "./lekh.js";
 import { chhote, granthKaal } from "./lekh-chhote.js";
+import { katha } from "./katha.js";
 import { buildList, groupOf } from "./suchi-data.js";
 import { buildMore } from "./anya-data.js";
 
@@ -45,6 +46,19 @@ function load() {
     };
   };
 
+  // कथा: मूल श्लोक और स्रोत की कड़ी डेटा से, ताकि दोबारा लिखने की भूल न हो।
+  const story = (k) => k && { ...k,
+    bhag: k.bhag.map((b) => {
+      if (!b.shlok?.id) return b;
+      const u = ullekh.get(ulk(b.shlok.id));
+      if (!u?.mool_path) throw new Error(`katha: ${ulk(b.shlok.id)} का मूल पाठ नहीं है; prakashan.mjs चलाएँ`);
+      return { ...b, shlok: { lines: u.mool_path.split(" । "), arth: b.shlok.arth ?? u.hindi_arth, braj: !!b.shlok.braj } };
+    }),
+    kahan: k.kahan.map(([baat, kya, kadi]) => {
+      const link = kadi?.startsWith("SRT-") ? srot.get(kadi).kadi[0] : kadi;
+      return [baat, kya, link];
+    }) };
+
   // छोटे पृष्ठ: सभी दर्ज उल्लेख, ग्रन्थ के अनुसार; स्थान का वाक्य डेटा से।
   const expand = (p) => {
     const { ullekh: ids, sthan, prakar } = sthal.get(p.id);
@@ -82,6 +96,7 @@ function load() {
     used.delete(null);
     return {
       ...place, record, granth, parampara, points,
+      katha: story(katha[place.slug]),
       group: groupOf(record.prakar),
       star: record.pahchan_vishvasniyata,
       label: STAR[record.pahchan_vishvasniyata],
@@ -92,6 +107,8 @@ function load() {
       pending: [...used].sort().map((id) => srot.get(id)).filter((r) => /नहीं देखी गई|नहीं देखा गया/.test(r.sthiti)),
     };
   });
+  for (const [slug, k] of Object.entries(katha))
+    for (const s of [slug, ...k.aage]) if (!sthalPages.some((p) => p.slug === s)) throw new Error(`katha: no page ${s}`);
   // एक ही वस्तु की सूची; हर एक से एक पृष्ठ बनता है।
   return {
     sthalPages,

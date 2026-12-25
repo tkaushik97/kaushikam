@@ -45,7 +45,7 @@ export function buildList(sthal, ullekh, pages, label) {
     granth: new Set([...ullekh.values()].map((u) => u.granth)).size,
     groups: GROUPS.map(([key, naam]) => ({ key, naam, n: count("group", key) })),
     stars: STARS.map(([key, name, baat]) => ({ key, naam: label[name], baat, n: count("star", key) })),
-    main: HOME.map((s) => pages.find((p) => p.slug === s)).map((p) => ({ slug: p.slug, naam: p.naam, prakar: p.prakar, saar: p.saar[0], label: p.label })),
+    main: HOME.map((s) => pages.find((p) => p.slug === s)).map((p) => ({ slug: p.slug, naam: p.naam, prakar: p.prakar, saar: p.katha?.vivaran ?? p.saar[0], shirshak: p.katha?.shirshak ?? p.naam, label: p.label })),
     pageCount: pages.length,
     more: GROUPS.map(([key, naam]) => ({
       naam,

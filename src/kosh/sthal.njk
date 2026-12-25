@@ -6,8 +6,8 @@ pagination:
   alias: s
 permalink: "/kosh/{{ s.slug }}/"
 eleventyComputed:
-  title: "{{ s.naam }}"
-  description: "{{ s.saar[0] }}"
+  title: "{{ s.katha.shirshak or s.naam }}"
+  description: "{{ s.katha.vivaran or s.saar[0] }}"
 ---
 {% macro quotes(list) %}
 {% for g in list %}
@@ -47,10 +47,35 @@ eleventyComputed:
 .sthal .points li,.sthal .srot li{overflow-wrap:anywhere}
 .sthal .srot{font-size:1rem}
 .sthal .anya{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:0;list-style:none}
+.sthal .katha h2{border:0;padding:0;margin-top:2.5rem}
+.sthal .katha figure{margin:2rem 0}
+.sthal .katha blockquote{text-align:center;font-size:1.5rem;text-wrap:balance}
+.sthal .katha figure p{text-align:center}
+.sthal .kahan{margin-top:3rem}
+.sthal .kahan,.sthal .shodh{border-top:1px solid var(--line);padding-top:1rem}
+.sthal .kahan ul{margin-top:1rem;font-size:1rem}
+.sthal .shodh>h2:first-of-type{border:0;padding:0;margin-top:1.5rem}
 </style>
 <article class="sthal">
   <p class="meta path"><a href="/kosh/">ब्रज स्थल कोश</a> · <a href="/kosh/sthal/">सभी स्थल</a></p>
-  <h1>{{ s.naam }}</h1>
+  {% if s.katha %}<h1>{{ s.katha.shirshak }}</h1>
+  <div class="katha">
+  {% for b in s.katha.bhag %}{% if b.h %}<h2>{{ b.h }}</h2>{% endif %}
+  {% for p in b.p %}<p>{{ p }}</p>{% endfor %}
+  {% if b.shlok %}<figure>
+    <blockquote{% if not b.shlok.braj %} lang="sa"{% endif %}>{% for l in b.shlok.lines %}{{ l }}{% if not loop.last %} ।<br>{% endif %}{% endfor %}</blockquote>
+    <p>{{ b.shlok.arth }}</p>
+  </figure>{% endif %}
+  {% for p in b.ant %}<p>{{ p }}</p>{% endfor %}{% endfor %}
+  </div>
+  <details class="kahan">
+    <summary>यह कथा कहाँ से आई</summary>
+    <ul>{% for k in s.katha.kahan %}<li><strong>{{ k[0] }}:</strong> {{ k[1] }}{% if k[2] %} <a href="{{ k[2] }}">स्रोत देखें</a>{% endif %}</li>{% endfor %}</ul>
+    <p class="meta">इन ग्रन्थों के ऑनलाइन पाठ पढ़े गए हैं। छपी पुस्तकों से मिलान और किसी विद्वान की जाँच अभी शेष है।</p>
+  </details>
+  <details class="shodh">
+  <summary>{{ s.naam }} पर पूरा शोध और मूल श्लोक</summary>
+  <h2>{{ s.naam }}</h2>{% else %}<h1>{{ s.naam }}</h1>{% endif %}
   <p class="meta naam">{{ s.prakar }}{% if s.anya %} · अन्य नाम: {{ s.anya }}{% endif %}</p>
   <p class="sample">इस कोश की जाँच अभी किसी विद्वान ने नहीं की है। अर्थ और स्थानों की पहचान में सुधार हो सकता है।</p>
   {% for p in s.saar %}<p>{{ p }}</p>{% endfor %}
@@ -92,7 +117,9 @@ eleventyComputed:
   </ul>
   {% if s.pending.length %}<p class="meta">इन संस्करणों से मिलान शेष है: {% for r in s.pending %}{{ r.shirshak }}{% if not loop.last %}; {% endif %}{% endfor %}।</p>{% endif %}
 
-  <h2>और स्थल</h2>
+  {% if s.katha %}</details>
+  {% if s.katha.aage.length %}<h2>आगे पढ़ें</h2>{% endif %}
+  <ul class="anya">{% for a in s.katha.aage %}{% for o in sthalPages %}{% if o.slug == a %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}{% endfor %}</ul>{% else %}<h2>और स्थल</h2>{% endif %}
   <details>
     <summary>इसी प्रकार के और स्थल</summary>
     <ul class="anya">{% for o in sthalPages %}{% if o.slug != s.slug and o.group == s.group %}<li><a href="/kosh/{{ o.slug }}/">{{ o.naam }}</a></li>{% endif %}{% endfor %}</ul>
