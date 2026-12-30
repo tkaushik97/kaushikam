@@ -1,0 +1,19 @@
+<script>
+  // Counts visits on the live site only, not in the local preview.
+  if (location.hostname === "kaushikji.in") {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted" });
+    // No analytics cookies in Europe, where they need the visitor's consent first.
+    gtag("consent", "default", {
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied",
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]
+    });
+    gtag("js", new Date());
+    gtag("config", "{{ site.googleAnalytics }}");
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id={{ site.googleAnalytics }}";
+    document.head.appendChild(s);
+  }
+</script>

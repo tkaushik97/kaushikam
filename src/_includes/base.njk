@@ -12,6 +12,7 @@
 <meta property="og:locale" content="hi_IN">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
+{% if site.googleAnalytics %}{% include "analytics.njk" %}{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">सीधे लेख पर जाएँ</a>
@@ -26,6 +27,6 @@
 <main id="main">
 {{ content | safe }}
 </main>
-<footer><a href="/">{{ site.name }}</a> · {{ site.description }}</footer>
+<footer><a href="/">{{ site.name }}</a> · {{ site.description }}{% if site.googleAnalytics %} · <a href="/gopniyata/">गोपनीयता</a>{% endif %}</footer>
 </body>
 </html>
