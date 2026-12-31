@@ -1,0 +1,34 @@
+{# नया रूप: कथा पहले, शोध अलग पृष्ठ पर। अभी केवल katha में naya: true वाले पृष्ठों पर। #}
+{% set k = s.katha %}
+<link rel="stylesheet" href="/assets/katha.css">
+<article class="sthal naya">
+  <h1>{{ k.shirshak }}</h1>
+  <p class="meta">{{ s.prakar }} · {{ k.kshetra }} · {{ k.samay }}</p>
+  {% if k.chitra %}<figure class="chitra">
+    <img src="{{ k.chitra.src }}" width="{{ k.chitra.w }}" height="{{ k.chitra.h }}" alt="{{ k.chitra.alt }}">
+    <figcaption>{{ k.chitra.baat }} <a href="{{ k.chitra.kadi }}">{{ k.chitra.shrey }}</a></figcaption>
+  </figure>{% endif %}
+  <div class="katha">
+  {% for b in k.bhag %}{% if b.star %}<p class="star">{{ b.star }}</p>{% endif %}
+  {% if b.h %}<h2 id="bhag-{{ loop.index }}">{{ b.h }}</h2>{% endif %}
+  {% for p in b.p %}<p>{{ p }}</p>{% endfor %}
+  {% if b.shlok %}<figure class="shlok">
+    <p>{{ b.shlok.arth }}</p>
+    <blockquote{% if not b.shlok.braj %} lang="sa"{% endif %}>{% for l in b.shlok.lines %}{{ l }}{% if not loop.last %} ।<br>{% endif %}{% endfor %}</blockquote>
+    {% if b.shlok.kahan %}<figcaption>{{ b.shlok.kahan }}</figcaption>{% endif %}
+  </figure>{% endif %}
+  {% for p in b.ant %}<p>{{ p }}</p>{% endfor %}
+  {% if loop.first and k.suchi %}<ul class="suchi">{% for x in k.suchi %}<li><a href="#bhag-{{ x[0] }}">{{ x[1] }}</a></li>{% endfor %}</ul>{% endif %}{% endfor %}
+  </div>
+  {% if k.sandeh %}<aside class="sandeh"><strong>क्या पक्का नहीं है</strong><p>{{ k.sandeh }}</p></aside>{% endif %}
+  {% for o in sthalPages %}{% if o.slug == k.agla.slug %}<a class="agla" href="/kosh/{{ o.slug }}/"><span>आगे की कथा · {{ o.naam }}</span><strong>{{ k.agla.baat }}</strong></a>{% endif %}{% endfor %}
+  {% if s.points.length %}<p><a class="naksha" href="https://www.openstreetmap.org/?mlat={{ s.points[0].lat }}&amp;mlon={{ s.points[0].lon }}#map=15/{{ s.points[0].lat }}/{{ s.points[0].lon }}">{{ k.naksha }}</a></p>{% endif %}
+  <details class="kahan">
+    <summary>यह कथा कहाँ से आई</summary>
+    <ul>{% for r in k.kahan %}<li><strong>{{ r[0] }}:</strong> {{ r[1] }}{% if r[2] %} <a href="{{ r[2] }}">स्रोत देखें</a>{% endif %}</li>{% endfor %}</ul>
+    {% for p in k.tippani %}<p>{{ p }}</p>{% endfor %}
+  </details>
+  <p class="shodh-kadi"><a href="/kosh/{{ s.slug }}/shodh/">{{ s.naam }} पर पूरा शोध और मूल श्लोक</a></p>
+  <p class="meta">ग्रन्थों के ऑनलाइन पाठ पढ़े गए हैं। छपी पुस्तकों से मिलान और किसी विद्वान की जाँच अभी शेष है।</p>
+  <p><a href="/kosh/">ब्रज स्थल कोश</a> · <a href="/kosh/sthal/">सभी स्थल</a></p>
+</article>

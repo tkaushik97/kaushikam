@@ -52,7 +52,7 @@ function load() {
       if (!b.shlok?.id) return b;
       const u = ullekh.get(ulk(b.shlok.id));
       if (!u?.mool_path) throw new Error(`katha: ${ulk(b.shlok.id)} का मूल पाठ नहीं है; prakashan.mjs चलाएँ`);
-      return { ...b, shlok: { lines: u.mool_path.split(" । "), arth: b.shlok.arth ?? u.hindi_arth, braj: !!b.shlok.braj } };
+      return { ...b, shlok: { lines: u.mool_path.split(" । "), arth: b.shlok.arth ?? u.hindi_arth, kahan: b.shlok.kahan, braj: !!b.shlok.braj } };
     }),
     kahan: k.kahan.map(([baat, kya, kadi]) => {
       const link = kadi?.startsWith("SRT-") ? srot.get(kadi).kadi[0] : kadi;
@@ -108,10 +108,11 @@ function load() {
     };
   });
   for (const [slug, k] of Object.entries(katha))
-    for (const s of [slug, ...k.aage]) if (!sthalPages.some((p) => p.slug === s)) throw new Error(`katha: no page ${s}`);
+    for (const s of [slug, ...k.aage, ...(k.agla ? [k.agla.slug] : [])]) if (!sthalPages.some((p) => p.slug === s)) throw new Error(`katha: no page ${s}`);
   // एक ही वस्तु की सूची; हर एक से एक पृष्ठ बनता है।
   return {
     sthalPages,
+    shodhPages: sthalPages.filter((p) => p.katha?.naya),
     koshSuchi: [buildList([...sthal.values()], ullekh, sthalPages, STAR)],
     koshAnya: [buildMore({ sthal, ullekh, srot, pages: sthalPages, quote })],
   };

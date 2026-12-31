@@ -1,0 +1,31 @@
+/* नये रूप वाले कथा-पृष्ठ */
+.menu{position:relative}
+.menu summary{cursor:pointer;color:var(--accent);padding:.5rem 0;list-style-position:inside}
+.menu nav{position:absolute;right:0;z-index:2;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.5rem 1.25rem;white-space:nowrap}
+.menu nav a{padding-block:.6rem}
+.naya h1{margin-top:1.25rem}
+.naya .meta{margin-bottom:1.25rem}
+.naya figure{margin:0 0 1.75rem}
+.naya .chitra img{display:block;width:100%;height:auto;border-radius:6px}
+.naya figcaption{color:var(--soft);font-size:1rem;margin-top:.5rem}
+.naya .katha h2{margin:2.5rem 0 .5rem}
+.naya .star{display:table;margin:2.5rem 0 1rem;padding:.2rem .85rem;border-radius:6px;background:var(--tint);color:var(--accent);font-weight:600;font-size:1rem}
+.naya .star+h2{margin-top:0}
+.naya .katha>.star:first-child{margin-top:0}
+.naya .shlok{margin:2.25rem 0;text-align:center}
+.naya .shlok p{font:1.5rem/1.7 Tiro,serif;margin-bottom:.75rem;text-wrap:balance}
+.naya .shlok blockquote{margin:0;font-size:1.15rem;line-height:1.8}
+.naya .sandeh{background:var(--tint);border-radius:6px;padding:1rem 1.25rem;margin:2.5rem 0 1.5rem}
+.naya .sandeh p{margin:.25rem 0 0}
+.naya .agla{display:block;border:2px solid var(--accent);border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1.75rem;text-decoration:none}
+.naya .agla span{display:block;color:var(--soft);font-size:1rem}
+.naya .agla strong{font:400 1.5rem/1.6 Tiro,serif}
+.naya .agla strong::after{content:"\a0→"}
+.naya .naksha{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:.5rem 1rem;text-decoration:none}
+.naya .kahan{border-top:1px solid var(--line);padding-top:1rem;margin-bottom:1rem}
+.naya .kahan summary{cursor:pointer;color:var(--accent)}
+.naya .kahan ul{margin:1rem 0;padding-left:1.25rem;font-size:1rem}
+.naya .kahan p{font-size:1rem}
+.naya .suchi{list-style:none;margin:1.75rem 0;padding:.5rem 0;border-block:1px solid var(--line)}
+.naya .suchi li{margin:0}
+.naya .suchi a{display:block;padding:.35rem 0;text-decoration:none}

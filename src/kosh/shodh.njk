@@ -1,0 +1,19 @@
+---
+layout: base.njk
+pagination:
+  data: shodhPages
+  size: 1
+  alias: s
+permalink: "/kosh/{{ s.slug }}/shodh/"
+eleventyComputed:
+  title: "{{ s.naam }}: पूरा शोध और मूल श्लोक"
+  description: "{{ s.saar[0] }}"
+---
+{% include "sthal-style.njk" %}
+<link rel="stylesheet" href="/assets/katha.css">
+<article class="sthal">
+  <p class="meta path"><a href="/kosh/{{ s.slug }}/">कथा पर लौटें</a></p>
+  <h1>{{ s.naam }}: पूरा शोध और मूल श्लोक</h1>
+{% include "sthal-shodh.njk" %}
+  <p><a href="/kosh/{{ s.slug }}/">{{ s.katha.shirshak }}</a></p>
+</article>
