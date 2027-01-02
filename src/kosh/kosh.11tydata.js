@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { places } from "./lekh.js";
 import { chhote, granthKaal } from "./lekh-chhote.js";
 import { katha } from "./katha.js";
+import { KSHETRA } from "./kshetra.js";
 import { buildList, groupOf } from "./suchi-data.js";
 import { buildMore } from "./anya-data.js";
 
@@ -59,6 +60,21 @@ function load() {
       return [baat, kya, link];
     }) };
 
+  // नए रूप के वे भाग जो हर कथा में एक ही ढंग से बनते हैं; कथा में लिखा हो तो वही रहता है।
+  const roop = (slug) => {
+    const k = katha[slug];
+    const words = k.bhag.flatMap((b) => [...b.p, ...(b.ant ?? [])]).join(" ").split(/\s+/).length;
+    const next = k.aage.find((s) => katha[s]);
+    return {
+      kshetra: KSHETRA.find((a) => a.slugs.includes(slug)).naam,
+      samay: `पढ़ने में लगभग ${Math.max(1, Math.round(words / 150))} मिनट`,
+      suchi: words > 700 ? k.bhag.map((b, i) => [i + 1, b.h]).filter((x) => x[1]) : null,
+      naksha: "मानचित्र पर देखें",
+      agla: next && { slug: next, baat: katha[next].shirshak.replace(/^[^:]*: /, "") },
+      itihas: k.bhag.some((b) => b.star?.startsWith("इतिहास")),
+    };
+  };
+
   // छोटे पृष्ठ: सभी दर्ज उल्लेख, ग्रन्थ के अनुसार; स्थान का वाक्य डेटा से।
   const expand = (p) => {
     const { ullekh: ids, sthan, prakar } = sthal.get(p.id);
@@ -96,7 +112,7 @@ function load() {
     used.delete(null);
     return {
       ...place, record, granth, parampara, points,
-      katha: story(katha[place.slug]),
+      katha: { ...roop(place.slug), ...story(katha[place.slug]) },
       group: groupOf(record.prakar),
       star: record.pahchan_vishvasniyata,
       label: STAR[record.pahchan_vishvasniyata],
@@ -112,7 +128,6 @@ function load() {
   // एक ही वस्तु की सूची; हर एक से एक पृष्ठ बनता है।
   return {
     sthalPages,
-    shodhPages: sthalPages.filter((p) => p.katha?.naya),
     koshSuchi: [buildList([...sthal.values()], ullekh, sthalPages, STAR)],
     koshAnya: [buildMore({ sthal, ullekh, srot, pages: sthalPages, quote })],
   };

@@ -1,7 +1,7 @@
 // मुखपृष्ठ के वृक्ष के लिए हर स्थल का क्षेत्र।
 // क्षेत्र वही है जो ग्रन्थ या स्थल का रिकॉर्ड बताता है; पता न हो तो स्थल "agyat" में रहता है, अनुमान से नहीं रखा जाता।
 // कोई पृष्ठ छूट जाए या दो बार आए तो साइट नहीं बनेगी।
-const KSHETRA = [
+export const KSHETRA = [
   ["mathura", "मथुरा नगर", `mathura vishram-ghat janmasthan keshavdev dhruv-tila asikund bhuteshwar dirghvishnu swayambhu mahavidya
     gokarna varaha-dev krishnaganga gatashram rangbhumi samudrik-kup panchasthal sanketakeshwari padmanabha kans-karagar
     vaikunth-tirth chakratirth vataswami potara-kund shivtal vimukt ram-tirth sansarmokshan prayag-tirth kankhal tinduk rishitirth

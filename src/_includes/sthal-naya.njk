@@ -1,4 +1,4 @@
-{# नया रूप: कथा पहले, शोध अलग पृष्ठ पर। अभी केवल katha में naya: true वाले पृष्ठों पर। #}
+{# स्थल का पृष्ठ: कथा पहले, शोध अलग पृष्ठ पर। #}
 {% set k = s.katha %}
 <link rel="stylesheet" href="/assets/katha.css">
 <article class="sthal naya">
@@ -21,7 +21,7 @@
   {% if loop.first and k.suchi %}<ul class="suchi">{% for x in k.suchi %}<li><a href="#bhag-{{ x[0] }}">{{ x[1] }}</a></li>{% endfor %}</ul>{% endif %}{% endfor %}
   </div>
   {% if k.sandeh %}<aside class="sandeh"><strong>क्या पक्का नहीं है</strong><p>{{ k.sandeh }}</p></aside>{% endif %}
-  {% for o in sthalPages %}{% if o.slug == k.agla.slug %}<a class="agla" href="/kosh/{{ o.slug }}/"><span>आगे की कथा · {{ o.naam }}</span><strong>{{ k.agla.baat }}</strong></a>{% endif %}{% endfor %}
+  {% for o in sthalPages %}{% if k.agla and o.slug == k.agla.slug %}<a class="agla" href="/kosh/{{ o.slug }}/"><span>आगे की कथा · {{ o.naam }}</span><strong>{{ k.agla.baat }}</strong></a>{% endif %}{% endfor %}
   {% if s.points.length %}<p><a class="naksha" href="https://www.openstreetmap.org/?mlat={{ s.points[0].lat }}&amp;mlon={{ s.points[0].lon }}#map=15/{{ s.points[0].lat }}/{{ s.points[0].lon }}">{{ k.naksha }}</a></p>{% endif %}
   <details class="kahan">
     <summary>यह कथा कहाँ से आई</summary>

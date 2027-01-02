@@ -35,7 +35,7 @@
   {{ quotes(s.parampara) }}{% endif %}
 
   {% if s.itihas.length or not s.chhota %}<h2>इतिहास और अभिलेख</h2>
-  {% for p in s.itihas %}<p>{{ p }}</p>{% else %}<p>इस स्थल का कोई अभिलेख या तिथि वाला ऐतिहासिक प्रमाण कोश में अभी दर्ज नहीं है।</p>{% endfor %}{% endif %}
+  {% for p in s.itihas %}<p>{{ p }}</p>{% else %}<p>{% if s.katha.itihas %}इस स्थल के बारे में तिथि वाली जो बातें मिली हैं, वे <a href="/kosh/{{ s.slug }}/">कथा के इतिहास भाग</a> में हैं और उनके स्रोत भी वहीं दिए हैं।</p>{% else %}इस स्थल का कोई अभिलेख या तिथि वाला ऐतिहासिक प्रमाण कोश में अभी दर्ज नहीं है।</p>{% endif %}{% endfor %}{% endif %}
 
   <h2>आज का स्थान</h2>
   {% for p in s.sthanBaat %}<p>{{ p }}</p>{% endfor %}
